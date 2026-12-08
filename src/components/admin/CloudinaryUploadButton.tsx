@@ -37,7 +37,9 @@ export default function CloudinaryUploadButton({ onUploaded, multiple = false }:
         multiple,
         maxFiles: multiple ? 30 : 1,
         resourceType: "image",
-        clientAllowedFormats: ["image"],
+        // Explicit list instead of the "image" group: macOS browsers (and iPhone HEIC photos)
+        // handle the file picker's `accept` filter more reliably with concrete formats.
+        clientAllowedFormats: ["jpg", "jpeg", "png", "webp", "avif", "gif", "heic", "heif"],
         maxFileSize: 10_000_000, // Cloudinary free plan limit for images.
         cropping: false, // Photos are never cropped.
         showPoweredBy: false,
